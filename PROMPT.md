@@ -3,7 +3,7 @@
 Paste this into Claude Code, Cursor or Codex at the root of an Expo / React Native or Swift app.
 
 ```text
-Set up DESIGN.md and its linter for this project, from https://github.com/{owner}/design-md.
+Set up DESIGN.md and its linter for this project, from https://github.com/Romainl01/design-md.
 Don't change any screen.
 
 1. Stack: Expo / React Native (react-native in package.json), Swift (.xcodeproj or
