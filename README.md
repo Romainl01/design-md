@@ -43,3 +43,7 @@ Paste [PROMPT.md](PROMPT.md) into your agent at the root of the app.
 ## Credits
 
 Vercel's [design.md write-up](https://vercel.com/blog/how-our-agents-build-on-brand-pages-with-design-md) (guidance earned through an eval loop, checks for what's mechanical). Google's [DESIGN.md spec](https://github.com/google-labs-code/design.md). Emil Kowalski on semantic tokens and motion. Apple's *Designing Fluid Interfaces* (WWDC 2018). Rémi Guyot's HORSE method, folded into P1.
+
+## License
+
+MIT. Copy it, change it, ship it.
