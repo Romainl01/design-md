@@ -1,0 +1,95 @@
+# Standalone: only the DESIGN.md rules. Drop `only_rules` when merging into your own config.
+only_rules:
+  - custom_rules
+# DESIGN.md custom rules. Merge `custom_rules:` into your .swiftlint.yml.
+# Theme/ is exempt from token rules (raw values live there).
+custom_rules:
+  design_md_no_raw_color:
+    name: "No raw colour"
+    regex: '#colorLiteral|\b(?:Color|UIColor)\(\s*(?:red:|hex:|white:|hue:|\.sRGB|\.displayP3)|\b(?:Color|UIColor)\.(?:red|orange|yellow|green|mint|teal|cyan|blue|indigo|purple|pink|brown|gray|black|white)\b|\.(?:foregroundColor|foregroundStyle|background|fill|stroke|tint|accentColor|border)\(\s*\.(?:red|orange|yellow|green|mint|teal|cyan|blue|indigo|purple|pink|brown|gray|black|white)\s*[,)]'
+    excluded: '/Theme/'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "Raw colour. Use a semantic colour token (DESIGN.md §2 Colour)."
+    severity: error
+  design_md_no_raw_spacing:
+    name: "No raw spacing"
+    regex: '\.padding\(\s*(?:\.[\w.\[\], ]+?,\s*)?(?!0(?:\.0+)?\s*\))\d|\bspacing:\s*(?!0(?:\.0+)?\s*[,)])\d'
+    excluded: '/Theme/'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "Raw spacing. Use a spacing token (DESIGN.md §4 Space and shape)."
+    severity: error
+  design_md_no_raw_radius:
+    name: "No raw radius"
+    regex: 'cornerRadius(?::\s*|\(\s*)(?!0(?:\.0+)?\s*[,)])\d'
+    excluded: '/Theme/'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "Raw corner radius. Use a radius token (DESIGN.md §4 Space and shape)."
+    severity: error
+  design_md_no_raw_type:
+    name: "No raw type style"
+    regex: '\.font\(\s*\.system\(\s*size:|\bFont\.custom\(|\.font\(\s*\.custom\(|\.fontWeight\('
+    excluded: '/Theme/'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "Raw text style. Use a type token such as .font(Theme.Type.body) (DESIGN.md §3 Type)."
+    severity: error
+  design_md_no_primitive_import:
+    name: "No primitive palette access"
+    regex: '\bPrimitive\.'
+    excluded: '/Theme/'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "Primitive palette used directly. Use the semantic role token instead (DESIGN.md §2 Colour)."
+    severity: error
+  design_md_no_raw_motion:
+    name: "No raw motion"
+    regex: '\.(?:easeInOut|easeIn|easeOut|linear)\(\s*duration:\s*\d|\.spring\(\s*response:\s*\d'
+    excluded: '/Theme/'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "Raw duration or curve. Use a motion token (DESIGN.md §6 Motion)."
+    severity: error
+  design_md_no_direct_haptics:
+    name: "No direct haptics"
+    regex: 'UI(?:Impact|Notification|Selection)FeedbackGenerator|\.sensoryFeedback\('
+    excluded: '/Theme/'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "Direct haptic. Use the shared haptics vocabulary from Theme (DESIGN.md §7 Haptics)."
+    severity: error
+  design_md_pressable_from_ds:
+    name: "Tap target from design system"
+    regex: '\.onTapGesture'
+    excluded: '/Theme/'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "onTapGesture has no press feedback. Use a Button with the design system's ButtonStyle (DESIGN.md P6)."
+    severity: warning
+  design_md_no_default_spring:
+    name: "No default spring"
+    regex: '\.bouncy\b|\bextraBounce:'
+    excluded: '/Theme/'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "Unrequested bounce. Use the motion token spring (DESIGN.md §6 Motion)."
+    severity: error
+  design_md_touch_target:
+    name: "Touch target under 44pt"
+    regex: '\bButton\b.*\.frame\(\s*width:\s*(?:[0-9]|[1-3]\d|4[0-3])(?:\.\d+)?\s*,\s*height:\s*\d+(?:\.\d+)?\s*\)|\bButton\b.*\.frame\(\s*width:\s*\d+(?:\.\d+)?\s*,\s*height:\s*(?:[0-9]|[1-3]\d|4[0-3])(?:\.\d+)?\s*\)'
+    excluded: '/Theme/'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "Touch target under 44pt. Make the frame at least 44x44 or use contentShape (DESIGN.md Numbers)."
+    severity: warning
+  design_md_no_bare_spinner:
+    name: "No bare spinner"
+    regex: '\bProgressView\(\s*\)'
+    excluded: '/Theme/'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "Bare spinner. Use a skeleton placeholder shaped like the content (DESIGN.md P7)."
+    severity: warning
+  design_md_no_emoji_in_ui:
+    name: "No emoji in UI"
+    regex: 'Text\(\s*"[^"]*[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B50}\x{2B06}]'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "Emoji used as interface. Use an SF Symbol or a design system icon (DESIGN.md, Banned by default)."
+    severity: warning
+  design_md_no_em_dash_in_copy:
+    name: "No em dash in copy"
+    regex: 'Text\(\s*"[^"]*—'
+    excluded_match_kinds: [comment, comment.mark]
+    message: "Em dash in copy. Rewrite with a period, comma or colon (DESIGN.md, Banned by default)."
+    severity: warning
