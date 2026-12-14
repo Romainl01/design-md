@@ -17,13 +17,19 @@ case "$file" in
     compgen -G "$root/eslint.config.*" >/dev/null || compgen -G "$root/.eslintrc*" >/dev/null || exit 0
     command -v npx >/dev/null || exit 0
     out=$(cd "$root" && npx --no-install eslint "$file" 2>&1); status=$?
-    # exit 1 = lint errors; 2 = eslint crashed (config problem): don't block on that
-    [ "$status" -le 1 ] || exit 0
+    # exit 1 = lint errors; 2 = eslint crashed (config problem): don't block, but say so
+    if [ "$status" -gt 1 ]; then
+      jq -n --arg ctx "Design lint could not run: ESLint failed on $file (config or missing dependency). Fix the ESLint setup so design rules are checked:
+$out" '{hookSpecificOutput:{hookEventName:"PostToolUse",additionalContext:$ctx}}'
+      exit 0
+    fi
     [ "$status" -eq 1 ] && has_err=1 || has_err=0
     ;;
   *.swift)
     command -v swiftlint >/dev/null || exit 0
-    out=$(cd "$root" && swiftlint lint --quiet "$file" 2>&1); status=$?
+    baseline=()
+    [ -f "$root/.swiftlint.baseline" ] && baseline=(--baseline "$root/.swiftlint.baseline")
+    out=$(cd "$root" && swiftlint lint --quiet "${baseline[@]}" "$file" 2>&1); status=$?
     has_err=0
     grep -q ': error:' <<<"$out" && has_err=1
     ;;

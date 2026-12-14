@@ -4,8 +4,11 @@ Enforces the mechanical rules of a `DESIGN.md` in Expo / React Native apps, so a
 
 ## Install
 
+Not on npm: copy this folder into the app, then install it from there.
+
 ```sh
-npm i -D eslint-plugin-design-md @eslint-community/eslint-plugin-eslint-comments
+cp -R lint/eslint <app>/tools/eslint-plugin-design-md
+cd <app> && npm i -D file:tools/eslint-plugin-design-md @eslint-community/eslint-plugin-eslint-comments
 ```
 
 ## Expo `eslint.config.js` (flat config)

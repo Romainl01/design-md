@@ -4,7 +4,7 @@ How {Product} looks, reads, moves and feels in the hand, as it is today. Read it
 
 - **Values live in the theme** (`theme/` or `Theme/`). This file names tokens and says when to reach for them; it never repeats a value.
 - **Every rule carries its reason.** A rule without one gets broken by the next good argument.
-- **The linter checks the mechanical part** (`lint/RULES.md`): raw values, press feedback, haptics, copy tics. This file covers what needs eyes. A lint error is a rule from this file, not a style nit.
+- **The linter checks the mechanical part** ([rules](https://github.com/Romainl01/design-md/blob/main/lint/RULES.md)): raw values, press feedback, haptics, copy tics. This file covers what needs eyes. A lint error is a rule from this file, not a style nit.
 
 ## How this file is kept
 
